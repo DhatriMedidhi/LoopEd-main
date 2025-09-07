@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | LoopEd</title>
+  <style>
+    :root {
+      --primary-bg: #fffbf0;        
+      --accent-teal: #1fabc4;       
+      --accent-red: #ea4254;
+      --accent-orange: #ffad30;
+      --accent-blue: #acdefe; 
+      --accent-yellow: #eaef4f;
+      --text-white: #ffffff;
+      --text-dark: #222;
+    }
+
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-image: url('asessts/HomePage.png');
+      background-size: 80%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Header Section */
+    .header {
+      background: linear-gradient(135deg, rgba(255, 251, 240, 0.98) 0%, rgba(255, 251, 240, 0.95) 100%);
+      padding: 20px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 80px;
+      width: auto;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav-btn:hover::before {
+      left: 100%;
+    }
+
+    .home-btn {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(31, 171, 196, 0.3);
+    }
+
+    .home-btn:hover {
+      background: linear-gradient(135deg, #18a3c7 0%, var(--accent-teal) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.4);
+    }
+
+    .about-btn {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #8dd4f0 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(172, 222, 254, 0.3);
+    }
+
+    .about-btn:hover {
+      background: linear-gradient(135deg, #8dd4f0 0%, var(--accent-blue) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(172, 222, 254, 0.4);
+    }
+
+    .faq-btn {
+      background: linear-gradient(135deg, var(--accent-yellow) 0%, #d4e04f 100%);
+      color: var(--text-dark);
+      box-shadow: 0 4px 15px rgba(234, 239, 79, 0.3);
+    }
+
+    .faq-btn:hover {
+      background: linear-gradient(135deg, #d4e04f 0%, var(--accent-yellow) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(234, 239, 79, 0.4);
+    }
+
+    .contact-btn {
+      background: linear-gradient(135deg, var(--accent-red) 0%, #d63a4a 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(234, 66, 84, 0.3);
+    }
+
+    .contact-btn:hover {
+      background: linear-gradient(135deg, #d63a4a 0%, var(--accent-red) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(234, 66, 84, 0.4);
+    }
+
+    .register-btn {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(31, 171, 196, 0.3);
+      font-weight: 700;
+      padding: 14px 32px;
+    }
+
+    .register-btn:hover {
+      background: linear-gradient(135deg, #18a3c7 0%, var(--accent-teal) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.4);
+    }
+
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 4rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 60px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange), var(--accent-red));
+      border-radius: 30px 30px 0 0;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--text-dark);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-subtitle {
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      font-weight: 400;
+      margin-bottom: 3rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .content-section {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      margin-bottom: 2rem;
+    }
+
+    .content-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .content-section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .section-divider {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange));
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    /* Mission Section */
+    .mission-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .mission-text p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .coding-animation {
+      background: rgba(31, 171, 196, 0.1);
+      padding: 2rem;
+      border-radius: 15px;
+      border: 2px solid var(--accent-teal);
+    }
+
+    .code-line {
+      height: 4px;
+      background: var(--accent-teal);
+      margin: 1rem 0;
+      border-radius: 2px;
+      animation: codeTyping 2s ease-in-out infinite;
+    }
+
+    .code-line:nth-child(1) { width: 80%; animation-delay: 0s; }
+    .code-line:nth-child(2) { width: 60%; animation-delay: 0.5s; }
+    .code-line:nth-child(3) { width: 90%; animation-delay: 1s; }
+    .code-line:nth-child(4) { width: 70%; animation-delay: 1.5s; }
+
+    @keyframes codeTyping {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* Values Section */
+    .values-section {
+      background: linear-gradient(135deg, rgba(172, 222, 254, 0.1) 0%, rgba(172, 222, 254, 0.05) 100%);
+      padding: 80px 40px;
+      margin: 4rem 0;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .value-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .value-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .value-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .value-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .value-card p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
+    /* Offer Section */
+    .offer-content {
+      margin-top: 2rem;
+    }
+
+    .offer-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .offer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 15px;
+      border-left: 4px solid var(--accent-teal);
+      transition: transform 0.3s ease;
+    }
+
+    .offer-item:hover {
+      transform: translateX(10px);
+    }
+
+    .offer-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .offer-text h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+
+    .offer-text p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      margin: 0;
+    }
+
+    /* Team Section */
+    .team-section {
+      background: linear-gradient(135deg, rgba(255, 173, 48, 0.1) 0%, rgba(255, 173, 48, 0.05) 100%);
+      padding: 80px 40px;
+      margin: 4rem 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .team-member {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .member-avatar {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .team-member h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+
+    .member-role {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      margin-bottom: 1rem;
+    }
+
+    .member-bio {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
+
+    /* Why Choose Section */
+    .why-choose-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 15px;
+      border-left: 4px solid var(--accent-orange);
+      transition: transform 0.3s ease;
+    }
+
+    .why-item:hover {
+      transform: translateX(10px);
+    }
+
+    .why-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .why-text h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+
+    .why-text p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      margin: 0;
+    }
+
+    footer {
+      background: var(--text-dark);
+      color: var(--text-white);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      margin-top: 3rem;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+      .header-container {
+        padding: 0 15px;
+      }
+      
+      .logo img {
+        height: 60px;
+      }
+      
+      .nav-buttons {
+        gap: 10px;
+      }
+      
+      .nav-btn {
+        padding: 10px 18px;
+        font-size: 13px;
+      }
+
+      .hero-stats {
+        gap: 2rem;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+      }
+
+      .mission-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+
+      .offer-list {
+        grid-template-columns: 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+
+      .why-choose-content {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-container {
+        padding: 0 10px;
+      }
+      
+      .logo img {
+        height: 50px;
+      }
+      
+      .nav-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .values-section,
+      .team-section {
+        padding: 40px 20px;
+      }
+
+      .value-card,
+      .team-member {
+        padding: 1.5rem 1rem;
+      }
+
+      .offer-item,
+      .why-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .section-header h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="logo">
+        <img src="asessts/Logo.jpeg" alt="LoopEd Logo">
+      </div>
+      <nav class="nav-buttons">
+        <a href="home_page.html" class="nav-btn home-btn">Home</a>
+        <a href="about_Us.html" class="nav-btn about-btn">About Us</a>
+        <a href="faq.html" class="nav-btn faq-btn">FAQ's</a>
+        <a href="contact.html" class="nav-btn contact-btn">Contact</a>
+        <a href="register.html" class="nav-btn register-btn">Register Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>About LoopEd</h1>
+        <p class="hero-subtitle">Empowering the next generation of coders through innovative education</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Students Taught</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Programs Completed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Success Rate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="content-section mission-section">
+      <div class="section-header">
+        <h2>🎯 Our Mission</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="mission-content">
+        <div class="mission-text">
+          <p>LoopEd is dedicated to making coding education accessible, engaging, and fun for middle school students. We believe that every student should have the opportunity to learn programming skills that will shape their future.</p>
+          <p>Our programs are designed specifically for middle schoolers, taking into account their learning styles, interests, and developmental needs. We focus on hands-on learning, real-world applications, and building confidence in young coders.</p>
+        </div>
+        <div class="mission-visual">
+          <div class="coding-animation">
+            <div class="code-line"></div>
+            <div class="code-line"></div>
+            <div class="code-line"></div>
+            <div class="code-line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <div class="section-header">
+        <h2>💎 Our Core Values</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🚀</div>
+          <h3>Innovation</h3>
+          <p>We constantly evolve our teaching methods to stay at the forefront of educational technology.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h3>Collaboration</h3>
+          <p>We believe in the power of learning together and building strong coding communities.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <h3>Excellence</h3>
+          <p>We maintain the highest standards in our curriculum and teaching practices.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💡</div>
+          <h3>Creativity</h3>
+          <p>We encourage students to think creatively and express their unique ideas through code.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Offer Section -->
+    <section class="content-section offer-section">
+      <div class="section-header">
+        <h2>📚 What We Offer</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="offer-content">
+        <div class="offer-list">
+          <div class="offer-item">
+            <div class="offer-icon">💻</div>
+            <div class="offer-text">
+              <h4>Interactive Coding Lessons</h4>
+              <p>Tailored specifically for middle school students with hands-on activities</p>
+            </div>
+          </div>
+          <div class="offer-item">
+            <div class="offer-icon">👨‍🏫</div>
+            <div class="offer-text">
+              <h4>Expert Instructors</h4>
+              <p>Live virtual sessions with experienced educators who understand young learners</p>
+            </div>
+          </div>
+          <div class="offer-item">
+            <div class="offer-icon">🏢</div>
+            <div class="offer-text">
+              <h4>In-Person Events</h4>
+              <p>Workshops and events in the Redmond, WA area for hands-on learning</p>
+            </div>
+          </div>
+          <div class="offer-item">
+            <div class="offer-icon">👥</div>
+            <div class="offer-text">
+              <h4>Peer Collaboration</h4>
+              <p>Learn alongside like-minded students in a supportive environment</p>
+            </div>
+          </div>
+          <div class="offer-item">
+            <div class="offer-icon">🏆</div>
+            <div class="offer-text">
+              <h4>Hackathons & Competitions</h4>
+              <p>Exciting competitions with prizes and certifications to showcase skills</p>
+            </div>
+          </div>
+          <div class="offer-item">
+            <div class="offer-icon">🌐</div>
+            <div class="offer-text">
+              <h4>Real-World Projects</h4>
+              <p>Build actual applications and websites that students can be proud of</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+      <div class="section-header">
+        <h2>👥 Meet Our Team</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-avatar">👨‍💼</div>
+          <h3>Sarah Johnson</h3>
+          <p class="member-role">Founder & Lead Instructor</p>
+          <p class="member-bio">Computer Science graduate with 8+ years of teaching experience</p>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">👩‍💻</div>
+          <h3>Mike Chen</h3>
+          <p class="member-role">Senior Developer & Mentor</p>
+          <p class="member-bio">Full-stack developer passionate about making coding accessible to all</p>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">👨‍🎓</div>
+          <h3>Emily Rodriguez</h3>
+          <p class="member-role">Curriculum Designer</p>
+          <p class="member-bio">Education specialist focused on age-appropriate learning methodologies</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 LoopEd. All rights reserved. | Terms & Support</p>
+  </footer>
+</body>
+</html>

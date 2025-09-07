@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Loop into JavaScript | LoopEd</title>
+  <style>
+    :root {
+      --primary-bg: #fffbf0;        
+      --accent-teal: #1fabc4;       
+      --accent-red: #ea4254;
+      --accent-orange: #ffad30;
+      --accent-blue: #acdefe; 
+      --accent-yellow: #eaef4f;
+      --text-white: #ffffff;
+      --text-dark: #222;
+    }
+
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-image: url('asessts/HomePage.png');
+      background-size: 80%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Header Section */
+    .header {
+      background: linear-gradient(135deg, rgba(255, 251, 240, 0.98) 0%, rgba(255, 251, 240, 0.95) 100%);
+      padding: 20px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 80px;
+      width: auto;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav-btn:hover::before {
+      left: 100%;
+    }
+
+    .home-btn {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(31, 171, 196, 0.3);
+    }
+
+    .home-btn:hover {
+      background: linear-gradient(135deg, #18a3c7 0%, var(--accent-teal) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.4);
+    }
+
+    .volunteer-btn {
+      background: linear-gradient(135deg, var(--accent-orange) 0%, #ff9a1f 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(255, 173, 48, 0.3);
+    }
+
+    .volunteer-btn:hover {
+      background: linear-gradient(135deg, #ff9a1f 0%, var(--accent-orange) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 173, 48, 0.4);
+    }
+
+    .about-btn {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #8dd4f0 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(172, 222, 254, 0.3);
+    }
+
+    .about-btn:hover {
+      background: linear-gradient(135deg, #8dd4f0 0%, var(--accent-blue) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(172, 222, 254, 0.4);
+    }
+
+    .faq-btn {
+      background: linear-gradient(135deg, var(--accent-yellow) 0%, #d4e04f 100%);
+      color: var(--text-dark);
+      box-shadow: 0 4px 15px rgba(234, 239, 79, 0.3);
+    }
+
+    .faq-btn:hover {
+      background: linear-gradient(135deg, #d4e04f 0%, var(--accent-yellow) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(234, 239, 79, 0.4);
+    }
+
+    .contact-btn {
+      background: linear-gradient(135deg, var(--accent-red) 0%, #d63a4a 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(234, 66, 84, 0.3);
+    }
+
+    .contact-btn:hover {
+      background: linear-gradient(135deg, #d63a4a 0%, var(--accent-red) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(234, 66, 84, 0.4);
+    }
+
+    .register-btn {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(31, 171, 196, 0.3);
+      font-weight: 700;
+      padding: 14px 32px;
+    }
+
+    .register-btn:hover {
+      background: linear-gradient(135deg, #18a3c7 0%, var(--accent-teal) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.4);
+    }
+
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 4rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 60px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange), var(--accent-red));
+      border-radius: 30px 30px 0 0;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--text-dark);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      position: relative;
+      background: linear-gradient(135deg, var(--text-dark) 0%, #444 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .hero p span {
+      color: var(--accent-red);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Timeline */
+    .timeline {
+      margin: 4rem 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange), var(--accent-red));
+      border-radius: 30px 30px 0 0;
+    }
+
+    .week-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 2rem 0 3rem;
+      position: relative;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .week-title::before,
+    .week-title::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-teal), transparent);
+      border-radius: 2px;
+    }
+
+    .week-title::before { left: 0; }
+    .week-title::after { right: 0; }
+
+    .timeline-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      margin: 3rem 0;
+      padding: 0 2rem;
+    }
+
+    .timeline-line::before {
+      content: "";
+      position: absolute;
+      top: 80px;
+      left: 2rem;
+      right: 2rem;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange), var(--accent-red));
+      border-radius: 2px;
+      z-index: 1;
+    }
+
+    .timeline-point {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      border: 4px solid var(--text-white);
+      border-radius: 50%;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.3);
+      z-index: 2;
+    }
+
+    .timeline-point:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(31, 171, 196, 0.4);
+      background: linear-gradient(135deg, var(--accent-orange) 0%, #ff9a1f 100%);
+    }
+
+    .timeline-point img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 8px;
+      border: 2px solid var(--text-white);
+    }
+
+    .timeline-point .day-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-white);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-point .activity-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-white);
+      text-align: center;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .timeline-point.empty {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #8dd4f0 100%);
+      opacity: 0.6;
+    }
+
+    .timeline-point.empty:hover {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #8dd4f0 100%);
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    /* Duration Section */
+    .duration {
+      background: var(--text-white);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      text-align: center;
+      margin: 3rem auto;
+      max-width: 500px;
+    }
+
+    .duration h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .duration ul {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .duration ul li {
+      margin: 0.5rem 0;
+      font-size: 1rem;
+    }
+
+    .highlight {
+      font-weight: bold;
+    }
+
+    .register-btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      background: var(--accent-teal);
+      color: var(--text-white);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .register-btn:hover {
+      background: var(--accent-orange);
+    }
+
+    footer {
+      background: var(--text-dark);
+      color: var(--text-white);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      margin-top: 3rem;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+      .header-container {
+        padding: 0 15px;
+      }
+      
+      .logo img {
+        height: 60px;
+      }
+      
+      .nav-buttons {
+        gap: 10px;
+      }
+      
+      .nav-btn {
+        padding: 10px 18px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-container {
+        padding: 0 10px;
+      }
+      
+      .logo img {
+        height: 50px;
+      }
+      
+      .nav-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="logo">
+        <img src="asessts/Logo.jpeg" alt="LoopEd Logo">
+      </div>
+      <nav class="nav-buttons">
+        <a href="home_page.html" class="nav-btn home-btn">Home</a>
+        <a href="about_Us.html" class="nav-btn about-btn">About Us</a>
+        <a href="faq.html" class="nav-btn faq-btn">FAQ's</a>
+        <a href="contact.html" class="nav-btn contact-btn">Contact</a>
+        <a href="register.html" class="nav-btn register-btn">Register Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Loop into JavaScript</h1>
+      <p>Kickstart high school with our beginner-friendly, hands-on JavaScript program <span>(restricted to middle-schoolers only)</span></p>
+    </section>
+
+    <section class="timeline">
+      <h2 class="week-title">Week 1</h2>
+      <div class="timeline-line">
+        <div class="timeline-point"><span>Day 1<br>Intro + Creating an account</span></div>
+        <div class="timeline-point"><span>Day 2<br>Building first app</span></div>
+        <div class="timeline-point"></div>
+        <div class="timeline-point"></div>
+        <div class="timeline-point"></div>
+      </div>
+
+      <h2 class="week-title">Week 2</h2>
+      <div class="timeline-line">
+        <div class="timeline-point"></div>
+        <div class="timeline-point"></div>
+        <div class="timeline-point"></div>
+        <div class="timeline-point"></div>
+        <div class="timeline-point"></div>
+      </div>
+    </section>
+
+    <section class="duration">
+      <h2>Duration</h2>
+      <ul>
+        <li>📅 2 weeks (10 days)</li>
+        <li>🗓️ Monday - Friday</li>
+        <li>⏰ 5pm to 6pm PST</li>
+      </ul>
+      <p class="highlight">Spots are limited. Secure your place now!</p>
+      <button class="register-btn">Register</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Looped. All rights reserved. | Terms & Support</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | LoopEd</title>
+  <style>
+    :root {
+      --primary-bg: #fffbf0;        
+      --accent-teal: #1fabc4;       
+      --accent-red: #ea4254;
+      --accent-orange: #ffad30;
+      --accent-blue: #acdefe; 
+      --accent-yellow: #eaef4f;
+      --text-white: #ffffff;
+      --text-dark: #222;
+    }
+
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-image: url('asessts/HomePage.png');
+      background-size: 80%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Header Section */
+    .header {
+      background: linear-gradient(135deg, rgba(255, 251, 240, 0.98) 0%, rgba(255, 251, 240, 0.95) 100%);
+      padding: 20px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 80px;
+      width: auto;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav-btn:hover::before {
+      left: 100%;
+    }
+
+    .home-btn {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(31, 171, 196, 0.3);
+    }
+
+    .home-btn:hover {
+      background: linear-gradient(135deg, #18a3c7 0%, var(--accent-teal) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.4);
+    }
+
+    .about-btn {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #8dd4f0 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(172, 222, 254, 0.3);
+    }
+
+    .about-btn:hover {
+      background: linear-gradient(135deg, #8dd4f0 0%, var(--accent-blue) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(172, 222, 254, 0.4);
+    }
+
+    .faq-btn {
+      background: linear-gradient(135deg, var(--accent-yellow) 0%, #d4e04f 100%);
+      color: var(--text-dark);
+      box-shadow: 0 4px 15px rgba(234, 239, 79, 0.3);
+    }
+
+    .faq-btn:hover {
+      background: linear-gradient(135deg, #d4e04f 0%, var(--accent-yellow) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(234, 239, 79, 0.4);
+    }
+
+    .contact-btn {
+      background: linear-gradient(135deg, var(--accent-red) 0%, #d63a4a 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(234, 66, 84, 0.3);
+    }
+
+    .contact-btn:hover {
+      background: linear-gradient(135deg, #d63a4a 0%, var(--accent-red) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(234, 66, 84, 0.4);
+    }
+
+    .register-btn {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(31, 171, 196, 0.3);
+      font-weight: 700;
+      padding: 14px 32px;
+    }
+
+    .register-btn:hover {
+      background: linear-gradient(135deg, #18a3c7 0%, var(--accent-teal) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.4);
+    }
+
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 4rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 60px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange), var(--accent-red));
+      border-radius: 30px 30px 0 0;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--text-dark);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 2rem;
+    }
+
+    .contact-info {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .contact-form {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .contact-info h2,
+    .contact-form h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .contact-item {
+      margin-bottom: 25px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 15px;
+      border-left: 4px solid var(--accent-teal);
+    }
+
+    .contact-item h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .contact-item p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid rgba(31, 171, 196, 0.2);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: 'Arial', sans-serif;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      color: var(--text-white);
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #18a3c7 0%, var(--accent-teal) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.4);
+    }
+
+    footer {
+      background: var(--text-dark);
+      color: var(--text-white);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      margin-top: 3rem;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+      .header-container {
+        padding: 0 15px;
+      }
+      
+      .logo img {
+        height: 60px;
+      }
+      
+      .nav-buttons {
+        gap: 10px;
+      }
+      
+      .nav-btn {
+        padding: 10px 18px;
+        font-size: 13px;
+      }
+
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-container {
+        padding: 0 10px;
+      }
+      
+      .logo img {
+        height: 50px;
+      }
+      
+      .nav-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="logo">
+        <img src="asessts/Logo.jpeg" alt="LoopEd Logo">
+      </div>
+      <nav class="nav-buttons">
+        <a href="home_page.html" class="nav-btn home-btn">Home</a>
+        <a href="about_Us.html" class="nav-btn about-btn">About Us</a>
+        <a href="faq.html" class="nav-btn faq-btn">FAQ's</a>
+        <a href="contact.html" class="nav-btn contact-btn">Contact</a>
+        <a href="register.html" class="nav-btn register-btn">Register Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Get in Touch</h1>
+      <p>We'd love to hear from you! Reach out with any questions or concerns.</p>
+    </section>
+
+    <div class="contact-container">
+      <section class="contact-info">
+        <h2>Contact Information</h2>
+        
+        <div class="contact-item">
+          <h3>📧 Email</h3>
+          <p>info@looped.org<br>support@looped.org</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>📞 Phone</h3>
+          <p>(555) 123-4567<br>Monday - Friday, 9 AM - 6 PM PST</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>📍 Location</h3>
+          <p>Redmond, WA<br>In-person events and workshops</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>⏰ Office Hours</h3>
+          <p>Monday - Friday: 9 AM - 6 PM PST<br>Saturday: 10 AM - 4 PM PST<br>Sunday: Closed</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>💬 Social Media</h3>
+          <p>Follow us on social media for updates, tips, and community highlights!</p>
+        </div>
+      </section>
+
+      <section class="contact-form">
+        <h2>Send us a Message</h2>
+        <form>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number (Optional)</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 LoopEd. All rights reserved. | Terms & Support</p>
+  </footer>
+</body>
+</html>

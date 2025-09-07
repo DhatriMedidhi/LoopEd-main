@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ's | LoopEd</title>
+  <style>
+    :root {
+      --primary-bg: #fffbf0;        
+      --accent-teal: #1fabc4;       
+      --accent-red: #ea4254;
+      --accent-orange: #ffad30;
+      --accent-blue: #acdefe; 
+      --accent-yellow: #eaef4f;
+      --text-white: #ffffff;
+      --text-dark: #222;
+    }
+
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-image: url('asessts/HomePage.png');
+      background-size: 80%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Header Section */
+    .header {
+      background: linear-gradient(135deg, rgba(255, 251, 240, 0.98) 0%, rgba(255, 251, 240, 0.95) 100%);
+      padding: 20px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 80px;
+      width: auto;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav-btn:hover::before {
+      left: 100%;
+    }
+
+    .home-btn {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(31, 171, 196, 0.3);
+    }
+
+    .home-btn:hover {
+      background: linear-gradient(135deg, #18a3c7 0%, var(--accent-teal) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.4);
+    }
+
+    .about-btn {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #8dd4f0 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(172, 222, 254, 0.3);
+    }
+
+    .about-btn:hover {
+      background: linear-gradient(135deg, #8dd4f0 0%, var(--accent-blue) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(172, 222, 254, 0.4);
+    }
+
+    .faq-btn {
+      background: linear-gradient(135deg, var(--accent-yellow) 0%, #d4e04f 100%);
+      color: var(--text-dark);
+      box-shadow: 0 4px 15px rgba(234, 239, 79, 0.3);
+    }
+
+    .faq-btn:hover {
+      background: linear-gradient(135deg, #d4e04f 0%, var(--accent-yellow) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(234, 239, 79, 0.4);
+    }
+
+    .contact-btn {
+      background: linear-gradient(135deg, var(--accent-red) 0%, #d63a4a 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(234, 66, 84, 0.3);
+    }
+
+    .contact-btn:hover {
+      background: linear-gradient(135deg, #d63a4a 0%, var(--accent-red) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(234, 66, 84, 0.4);
+    }
+
+    .register-btn {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #18a3c7 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 15px rgba(31, 171, 196, 0.3);
+      font-weight: 700;
+      padding: 14px 32px;
+    }
+
+    .register-btn:hover {
+      background: linear-gradient(135deg, #18a3c7 0%, var(--accent-teal) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 171, 196, 0.4);
+    }
+
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 4rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 60px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange), var(--accent-red));
+      border-radius: 30px 30px 0 0;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--text-dark);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .faq-container {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .faq-item {
+      margin-bottom: 30px;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 15px;
+      border-left: 4px solid var(--accent-teal);
+    }
+
+    .faq-question {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 15px;
+    }
+
+    .faq-answer {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+    }
+
+    footer {
+      background: var(--text-dark);
+      color: var(--text-white);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      margin-top: 3rem;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+      .header-container {
+        padding: 0 15px;
+      }
+      
+      .logo img {
+        height: 60px;
+      }
+      
+      .nav-buttons {
+        gap: 10px;
+      }
+      
+      .nav-btn {
+        padding: 10px 18px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-container {
+        padding: 0 10px;
+      }
+      
+      .logo img {
+        height: 50px;
+      }
+      
+      .nav-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="logo">
+        <img src="asessts/Logo.jpeg" alt="LoopEd Logo">
+      </div>
+      <nav class="nav-buttons">
+        <a href="home_page.html" class="nav-btn home-btn">Home</a>
+        <a href="about_Us.html" class="nav-btn about-btn">About Us</a>
+        <a href="faq.html" class="nav-btn faq-btn">FAQ's</a>
+        <a href="contact.html" class="nav-btn contact-btn">Contact</a>
+        <a href="register.html" class="nav-btn register-btn">Register Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about LoopEd programs</p>
+    </section>
+
+    <section class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">Who can participate in LoopEd programs?</div>
+        <div class="faq-answer">Our programs are specifically designed for middle school students (typically ages 11-14). We focus on this age group because it's the perfect time to introduce coding concepts in an engaging and age-appropriate way.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Do I need any prior coding experience?</div>
+        <div class="faq-answer">No prior coding experience is required! Our programs are designed for complete beginners. We start with the basics and gradually build up to more advanced concepts, ensuring every student can follow along and succeed.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What programming language do you teach?</div>
+        <div class="faq-answer">We focus on JavaScript, which is one of the most popular and versatile programming languages. JavaScript is perfect for beginners because it's used in web development, game creation, and many other exciting projects.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How long are the programs?</div>
+        <div class="faq-answer">Our main program runs for 2 weeks (10 days), Monday through Friday, from 5pm to 6pm PST. We also offer special events and hackathons throughout the year.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Are the sessions live or pre-recorded?</div>
+        <div class="faq-answer">We offer live virtual sessions with experienced instructors. This allows for real-time interaction, questions, and personalized help. We also provide in-person events in the Redmond, WA area when possible.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What do I need to participate?</div>
+        <div class="faq-answer">You'll need a computer or laptop with internet access. We'll help you set up any necessary software during the first session. No special equipment or expensive software is required.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What happens at the hackathons?</div>
+        <div class="faq-answer">Our hackathons are exciting competitions where students work in teams to create projects using the skills they've learned. Winners receive prizes and certifications. It's a great way to showcase your skills and have fun with coding!</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How much does it cost?</div>
+        <div class="faq-answer">Please contact us for current pricing information. We believe in making coding education accessible and offer various options to fit different budgets.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Can parents observe the sessions?</div>
+        <div class="faq-answer">We encourage parental involvement! Parents are welcome to observe sessions and we provide regular updates on student progress. We also offer resources for parents to support their child's coding journey.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What if I miss a session?</div>
+        <div class="faq-answer">We understand that schedules can be busy. We provide session recordings and additional resources to help students catch up. Our instructors are also available for extra help when needed.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 LoopEd. All rights reserved. | Terms & Support</p>
+  </footer>
+</body>
+</html>
